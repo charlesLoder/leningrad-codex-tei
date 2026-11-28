@@ -173,6 +173,17 @@ describe('erasures', () => {
     assert.deepEqual(w.marks.at(-1), { kind: 'section', subtype: 'samekh' });
     assert.deepEqual(erasure.marks, []);
   });
+
+  it('parses metamarks on column-boundary pe lines', () => {
+    const doc = read('067A');
+    const col2 = doc.columns.find((c) => c.n === '2');
+    const lastLine = col2.lines.at(-1);
+    assert.equal(lastLine.n, '27');
+    assert.deepEqual(lastLine.metamarks, [
+      { text: 'פ', rend: 'start' },
+      { text: 'פ', rend: 'end' },
+    ]);
+  });
 });
 
 it('parseFolioXml reads credits, skips the project entry, and drops emails', () => {
