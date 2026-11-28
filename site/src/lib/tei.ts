@@ -17,6 +17,11 @@ export interface SectionMark {
   subtype: string;
 }
 
+export interface Metamark {
+  text: string;
+  rend: 'start' | 'center' | 'end';
+}
+
 export type InlineMark = VerseMark | SectionMark;
 
 export interface Token {
@@ -41,6 +46,8 @@ export interface TeiLine {
   tokens: Token[];
   /** Section marks on a line with no words (e.g. a lone pe line). */
   marks: SectionMark[];
+  /** Scribal metamarks on this line (e.g. column-boundary פ or ׆). */
+  metamarks?: Metamark[];
 }
 
 export interface TeiColumn {
@@ -173,7 +180,7 @@ interface EditionToken {
 // `del` is a token, not a container: the words in an erasure are not verse text.
 // `damageSpan` and `anchor` are not tokens either: they mark a span of legible
 // but damaged text (e.g. obscured by tape), and the words in it stay verse text.
-const TOKEN_TAGS = new Set(['cb', 'lb', 'milestone', 'w', 'pc', 'del', 'damageSpan', 'anchor']);
+const TOKEN_TAGS = new Set(['cb', 'lb', 'milestone', 'metamark', 'w', 'pc', 'del', 'damageSpan', 'anchor']);
 
 function collectTokens(nodes: OrderedNode[], out: EditionToken[], unclearReason?: string): void {
   for (const node of nodes) {
@@ -407,8 +414,18 @@ export function parseFolioXml(xml: string): FolioDoc {
       started = true;
     } else if (tok.tag === 'lb') {
       flushLine();
-      currentLine = { n: tok.attrs['n'] ?? '', tokens: [], marks: [] };
+      currentLine = { n: tok.attrs['n'] ?? '', tokens: [], marks: [], metamarks: [] };
       started = true;
+    } else if (tok.tag === 'metamark') {
+      const text = innerText(tok.children).trim();
+      if (!text) continue;
+      const r = tok.attrs['rend'];
+      const rend: Metamark['rend'] = r === 'center' || r === 'end' ? r : 'start';
+      if (!currentLine) {
+        currentLine = { n: '', tokens: [], marks: [], metamarks: [] };
+        started = true;
+      }
+      (currentLine.metamarks ??= []).push({ text, rend });
     } else if (tok.tag === 'milestone') {
       const a = tok.attrs;
       if (a['unit'] === 'verse' && a['n']) {

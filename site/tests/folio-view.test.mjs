@@ -100,7 +100,29 @@ describe('lineHtml', () => {
   });
 
   it('keeps a paragraph mark on a line with no words', () => {
-    assert.match(lineHtml({ n: '9', tokens: [], marks: [{ kind: 'section', subtype: 'pe' }] }), /section-tag.*פ/);
+    assert.equal(lineHtml({ n: '9', tokens: [], marks: [{ kind: 'section', subtype: 'pe' }] }), '');
+    assert.match(lineHtml({ n: '9', tokens: [], marks: [{ kind: 'section', subtype: 'samekh' }] }), /section-tag.*ס/);
+    assert.equal(
+      lineHtml({
+        n: '27',
+        tokens: [],
+        marks: [{ kind: 'section', subtype: 'pe' }],
+        metamarks: [
+          { text: 'פ', rend: 'start' },
+          { text: 'פ', rend: 'end' },
+        ],
+      }),
+      '<span class="metamark-line"><span class="metamark metamark-start">פ</span><span class="metamark metamark-end">פ</span></span>',
+    );
+    assert.equal(
+      lineHtml({
+        n: '1',
+        tokens: [],
+        marks: [{ kind: 'section', subtype: 'pe' }],
+        metamarks: [{ text: 'פ', rend: 'center' }],
+      }),
+      '<span class="metamark-line"><span class="metamark metamark-center">פ</span></span>',
+    );
   });
 
   const erasure = (text, illegible = false) => ({ text, kind: 'erasure', marks: [], verse: null, illegible });

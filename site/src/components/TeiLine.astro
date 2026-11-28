@@ -192,6 +192,21 @@ const erased = isErasedLine(line);
     color: var(--muted);
   }
 
+  .he-inner:has(.metamark-line),
+  .he :global(.metamark-line) {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .he :global(.metamark-center) {
+    margin-inline: auto;
+  }
+
+  .he :global(.metamark-end) {
+    margin-inline-start: auto;
+  }
+
   /* To the right of the line, where a Hebrew line starts. It takes no space, so the toggle moves no text. */
   .verse-nums {
     position: absolute;
