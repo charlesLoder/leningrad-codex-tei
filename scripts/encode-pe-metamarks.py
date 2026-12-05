@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Locate blank column-boundary pe milestones and encode their <metamark> glyphs.
+"""Locate blank column-boundary petuchah lines and encode their <metamark> glyphs.
 
 In the Leningrad Codex, a blank initial or final line of a column with a
-petuchah milestone is marked by one or two scribal פ (U+05E4) or inverted nun
-׆ (U+05C6) characters. This script locates every blank column-initial or
-column-final section milestone in edition/ and inserts the corresponding
-<metamark> elements after the milestone.
+petuchah break is marked by one or two scribal פ (U+05E4) or inverted nun
+׆ (U+05C6) characters. This script locates each blank column-initial or
+column-final line in MARKERS that is immediately followed by a parashah
+milestone and inserts the corresponding <metamark> elements on that blank line.
 
 It does not touch revisionDesc; use the update-revisiondesc skill for that.
 
@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EDITION = ROOT / "edition"
 NS = {"tei": "http://www.tei-c.org/ns/1.0"}
+XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 FOLIO = re.compile(r"^\d{3}[AB]$")
 
 # Per-folio encoding verified against manuscript images in data/images/:
@@ -62,16 +63,18 @@ MARKERS: dict[str, tuple[str, tuple[str, ...]]] = {
 }
 
 
-def find_blank_boundary_milestones(path: Path) -> list[str]:
-    """Return xml:ids of blank column-initial or column-final section milestones."""
+def parse_columns(
+    path: Path,
+) -> list[list[tuple[str, list[tuple[str, dict[str, str]]]]]]:
+    """Return columns of (lb_id, [(tag, attrs), ...]) for one folio."""
     tree = ET.parse(path)
     ab = tree.find(".//tei:ab", NS)
     if ab is None:
         return []
 
-    cols: list[list[list[tuple[str, dict[str, str]]]]] = []
-    cur_col: list[list[tuple[str, dict[str, str]]]] = []
-    cur_line: list[tuple[str, dict[str, str]]] | None = None
+    cols: list[list[tuple[str, list[tuple[str, dict[str, str]]]]]] = []
+    cur_col: list[tuple[str, list[tuple[str, dict[str, str]]]]] = []
+    cur_line: tuple[str, list[tuple[str, dict[str, str]]]] | None = None
 
     for ch in ab:
         tag = ch.tag.split("}")[-1]
@@ -85,69 +88,78 @@ def find_blank_boundary_milestones(path: Path) -> list[str]:
         elif tag == "lb":
             if cur_line is not None:
                 cur_col.append(cur_line)
-            cur_line = []
+            cur_line = (ch.attrib.get(XML_ID, ""), [])
         elif cur_line is not None:
-            cur_line.append((tag, dict(ch.attrib)))
+            cur_line[1].append((tag, dict(ch.attrib)))
 
     if cur_line is not None:
         cur_col.append(cur_line)
     if cur_col:
         cols.append(cur_col)
+    return cols
 
-    found: list[str] = []
-    for col in cols:
-        for li, elems in enumerate(col):
-            if li not in (0, len(col) - 1):
-                continue
-            has_text = any(t in ("w", "pc", "del", "unclear") for t, _ in elems)
-            if has_text:
-                continue
-            for tag, attr in elems:
-                if tag == "milestone" and attr.get("unit") == "section":
-                    xml_id = attr.get("{http://www.w3.org/XML/1998/namespace}id", "")
-                    if xml_id:
-                        found.append(xml_id)
+
+def find_blank_boundary_lines(
+    paths: list[Path],
+) -> dict[str, list[tuple[str, str]]]:
+    """Return {folio: [(lb_id, target_ref), ...]} for blank boundary lines."""
+    all_lines: list[tuple[str, int, int, str, list[tuple[str, dict[str, str]]]]] = []
+    for path in paths:
+        for col in parse_columns(path):
+            for li, (lb_id, elems) in enumerate(col):
+                all_lines.append((path.stem, li, len(col), lb_id, elems))
+
+    found: dict[str, list[tuple[str, str]]] = {}
+    for i, (folio, li, clen, lb_id, elems) in enumerate(all_lines):
+        if folio not in MARKERS:
+            continue
+        if li not in (0, clen - 1):
+            continue
+        if any(t in ("w", "pc", "del", "unclear") for t, _ in elems):
+            continue
+        if i + 1 >= len(all_lines):
+            continue
+        next_folio, _, _, _, next_elems = all_lines[i + 1]
+        if (
+            next_elems
+            and next_elems[0][0] == "milestone"
+            and next_elems[0][1].get("unit") == "parashah"
+        ):
+            ms_id = next_elems[0][1].get(XML_ID, "")
+            if ms_id:
+                target = (
+                    f"#{ms_id}" if next_folio == folio else f"{next_folio}.xml#{ms_id}"
+                )
+                found.setdefault(folio, []).append((lb_id, target))
     return found
 
 
-def encode_folio(path: Path, dry_run: bool) -> int:
-    """Insert <metamark> elements for blank column-boundary milestones in one folio."""
-    milestone_ids = find_blank_boundary_milestones(path)
-    if not milestone_ids:
-        return 0
-
+def encode_folio(path: Path, hits: list[tuple[str, str]], dry_run: bool) -> int:
+    """Insert <metamark> elements on blank column-boundary lines in one folio."""
     folio = path.stem
-    if folio not in MARKERS:
-        raise ValueError(
-            f"Unmapped blank column-boundary milestone in {folio}: {milestone_ids}"
-        )
-
     glyph, rends = MARKERS[folio]
     lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
     inserted = 0
 
-    for ms_id in milestone_ids:
-        marker_needle = f'xml:id="{ms_id}"'
+    for lb_id, target in hits:
+        lb_needle = f'xml:id="{lb_id}"'
         idx = next(
-            (
-                i
-                for i, line in enumerate(lines)
-                if "<milestone" in line and marker_needle in line
-            ),
+            (i for i, line in enumerate(lines) if "<lb" in line and lb_needle in line),
             None,
         )
         if idx is None:
-            raise ValueError(f"Could not find milestone {ms_id} in {path}")
+            raise ValueError(f"Could not find line {lb_id} in {path}")
         # Skip if already encoded
         if (
             idx + 1 < len(lines)
             and "<metamark" in lines[idx + 1]
-            and f'target="#{ms_id}"' in lines[idx + 1]
+            and f'target="{target}"' in lines[idx + 1]
         ):
             continue
-        indent = lines[idx][: len(lines[idx]) - len(lines[idx].lstrip())]
+        lb_indent = lines[idx][: len(lines[idx]) - len(lines[idx].lstrip())]
+        indent = lb_indent + "  "
         new_lines = [
-            f'{indent}<metamark target="#{ms_id}" place="inline" rend="{rend}">{glyph}</metamark>\n'
+            f'{indent}<metamark target="{target}" place="inline" rend="{rend}">{glyph}</metamark>\n'
             for rend in rends
         ]
         lines[idx + 1 : idx + 1] = new_lines
@@ -159,7 +171,7 @@ def encode_folio(path: Path, dry_run: bool) -> int:
         path.write_text(updated, encoding="utf-8")
 
     if inserted:
-        print(f"{folio}: {milestone_ids} -> {glyph} {list(rends)}")
+        print(f"{folio}: {hits} -> {glyph} {list(rends)}")
     return inserted
 
 
@@ -169,16 +181,28 @@ def main() -> int:
     args = ap.parse_args()
 
     paths = sorted(p for p in EDITION.glob("*.xml") if FOLIO.match(p.stem))
+    by_folio = find_blank_boundary_lines(paths)
+
+    missing = sorted(set(MARKERS) - set(by_folio))
+    if missing:
+        raise ValueError(f"Missing blank boundary lines for: {missing}")
+
     total_files = 0
     total_marks = 0
     for path in paths:
-        count = encode_folio(path, args.dry_run)
+        hits = by_folio.get(path.stem)
+        if not hits:
+            continue
+        count = encode_folio(path, hits, args.dry_run)
         if count:
             total_files += 1
             total_marks += count
 
     verb = "would insert" if args.dry_run else "inserted"
-    print(f"{verb} {total_marks} metamark(s) in {total_files} file(s)", file=sys.stderr)
+    print(
+        f"{verb} {total_marks} metamark(s) in {total_files} file(s)",
+        file=sys.stderr,
+    )
     return 0
 
 
