@@ -97,8 +97,10 @@
           </constraintSpec>
         </elementSpec>
 
-        <!-- Custom constraint: 'unit' is required on milestones; 'n' is required
-             on verse milestones only (section milestones are identified by xml:id) -->
+        <!-- Custom constraint: 'unit' is required on milestones ('verse' or
+             'parashah'); 'n' is required on verse milestones only (parashah
+             milestones mark the start of a parashah, carry @subtype
+             'petuchah' or 'setuma', and are identified by xml:id) -->
         <elementSpec ident="milestone" mode="change">
           <constraintSpec ident="milestone-verse-n" scheme="schematron" mode="add">
             <constraint>
@@ -107,8 +109,20 @@
               </sch:rule>
             </constraint>
           </constraintSpec>
+          <constraintSpec ident="milestone-parashah-subtype" scheme="schematron" mode="add">
+            <constraint>
+              <sch:rule xmlns:sch="http://purl.oclc.org/dsdl/schematron" context="tei:milestone[@unit='parashah']">
+                <sch:assert test="@subtype = ('petuchah', 'setuma')">A parashah milestone must have @subtype 'petuchah' or 'setuma'.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
           <attList>
-            <attDef ident="unit" mode="change" usage="req"/>
+            <attDef ident="unit" mode="change" usage="req">
+              <valList type="closed">
+                <valItem ident="verse"/>
+                <valItem ident="parashah"/>
+              </valList>
+            </attDef>
           </attList>
         </elementSpec>
 
