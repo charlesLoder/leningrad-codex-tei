@@ -353,6 +353,21 @@ const description = 'Read the Leningrad Codex as a book: turn its leaves in 3D, 
     flex: 1;
   }
 
+  .codex-line:has(.metamark-line) .codex-he,
+  .codex-page .metamark-line {
+    display: flex;
+    flex: 1;
+    align-items: center;
+  }
+
+  .codex-page .metamark-center {
+    margin-inline: auto;
+  }
+
+  .codex-page .metamark-end {
+    margin-inline-start: auto;
+  }
+
   .codex-foliation {
     position: absolute;
     top: 3.2%;

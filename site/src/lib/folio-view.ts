@@ -102,12 +102,11 @@ export function buildViewData(
 }
 
 function sectionHtml(subtype: string): string {
+  if (subtype === 'pe') return '';
   const [glyph, title] =
     subtype === 'samekh'
       ? ['ס', 'Closed paragraph (setuma)']
-      : subtype === 'pe'
-        ? ['פ', 'Open paragraph (petucha)']
-        : [escapeHtml(subtype), 'Paragraph division'];
+      : [escapeHtml(subtype), 'Paragraph division'];
   return `<span class="section-tag" title="${title}">${glyph}</span>`;
 }
 
@@ -222,7 +221,16 @@ export function lineHtml(line: TeiLine): string {
     const lastToken = run.tokens[run.tokens.length - 1];
     if (r < runs.length - 1 && !noSpaceAfter(lastToken)) html += ' ';
   });
-  for (const mark of line.marks) html += ` ${sectionHtml(mark.subtype)}`;
+  for (const mark of line.marks) {
+    const s = sectionHtml(mark.subtype);
+    if (s) html += (html ? ' ' : '') + s;
+  }
+  if (line.metamarks?.length) {
+    const inner = line.metamarks
+      .map((m) => `<span class="metamark metamark-${m.rend}">${escapeHtml(m.text)}</span>`)
+      .join('');
+    html += (html ? ' ' : '') + `<span class="metamark-line">${inner}</span>`;
+  }
   return html;
 }
 

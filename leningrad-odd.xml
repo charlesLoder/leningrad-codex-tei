@@ -48,7 +48,7 @@
              cause, e.g. "tape"; @spanTo points at the anchor that ends the
              span). The damaged words keep their xml:id: they are biblical
              text and stay in the index. damageSpan and anchor are empty. -->
-        <moduleRef key="transcr" include="facsimile surface zone damageSpan"/>
+        <moduleRef key="transcr" include="facsimile surface zone damageSpan metamark"/>
 
         <!-- Module 5: Words and punctuation (generate-tei splits trailing
              sof-pasuq / paseq off each UXLC atom into pc; w keeps the atom) -->
@@ -95,6 +95,34 @@
               </sch:rule>
             </constraint>
           </constraintSpec>
+        </elementSpec>
+
+        <!-- Column-boundary petuchah markers (hand edits, not a pipeline stage):
+             scribal פ (U+05E4) or inverted nun ׆ (U+05C6) on an otherwise blank
+             column-initial or column-final line. Linked to the parashah
+             milestone via @target; @rend gives RTL position within the line. -->
+        <elementSpec ident="metamark" mode="change">
+          <constraintSpec ident="metamark-content" scheme="schematron" mode="add">
+            <constraint>
+              <sch:rule xmlns:sch="http://purl.oclc.org/dsdl/schematron" context="tei:metamark">
+                <sch:assert test="not(.//tei:lb or .//tei:cb or .//tei:milestone)">A metamark must not contain lb, cb or milestone.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <attList>
+            <attDef ident="place" mode="change" usage="req">
+              <valList type="closed">
+                <valItem ident="inline"/>
+              </valList>
+            </attDef>
+            <attDef ident="rend" mode="change" usage="req">
+              <valList type="closed">
+                <valItem ident="start"/>
+                <valItem ident="center"/>
+                <valItem ident="end"/>
+              </valList>
+            </attDef>
+          </attList>
         </elementSpec>
 
         <!-- Custom constraint: 'unit' is required on milestones ('verse' or
