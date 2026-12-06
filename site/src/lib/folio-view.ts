@@ -164,7 +164,12 @@ export function lineHtml(line: TeiLine): string {
   }
   const tokenHtml = (t: Token): string => {
     const text = escapeHtml(t.text);
-    const body = t.kind === 'w' ? text : `<span class="${t.kind}">${text}</span>`;
+    const wordHtml = t.segments
+      ? t.segments
+          .map((s) => (s.rend ? `<span class="char-${s.rend}">${escapeHtml(s.text)}</span>` : escapeHtml(s.text)))
+          .join('')
+      : text;
+    const body = t.kind === 'w' ? wordHtml : `<span class="${t.kind}">${text}</span>`;
     const sections = t.marks.flatMap((m) => (m.kind === 'section' ? [sectionHtml(m.subtype)] : [])).join('');
     return body + sections;
   };
