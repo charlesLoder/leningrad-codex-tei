@@ -47,8 +47,14 @@
       </sourceDesc>
     </fileDesc>
     <revisionDesc>
+      <change when="2026-12-04" who="#contrib-charles-w-loder">
+      Convert section milestones to start-of-parashah milestones (#1177).
+      </change>
       <change when="2026-11-09" who="#contrib-charles-w-loder">
       Add photo credit to the titleStmt: photographs courtesy of Bruce Zuckerman, West Semitic Research, with the collaboration of the Ancient Biblical Manuscript Center.
+      </change>
+      <change when="2026-11-07" who="#contrib-charles-w-loder">
+      Encoded scribal erasures as del rend="erasure". Readable erased words are w (no xml:id), with the consonants and only the marks that can be seen. Text that cannot be read is gap reason="illegible". Erasures over more than one line are joined with next/prev.
       </change>
       <change when="2026-11-04" who="#contrib-charles-w-loder">Added 3 missing verse zones (10 line segments) from Masoretica HTR page n98.
         <ptr type="zones" target="https://www.masoretica.org/htr/leningrad/n98.json"/>
@@ -257,6 +263,7 @@
         <ab>
         <cb xml:id="f050A-cb-1" n="1"/>
           <lb xml:id="f050A-lb-1-1" n="1"/>
+            <milestone unit="parashah" subtype="petuchah" xml:id="f050A-p-Exodus-30-13"/>
             <milestone unit="verse" n="Exodus-30-13" xml:id="f050A-v-Exodus-30-13"/>
             <w xml:id="f050A-w-32626">לֽ͏ַיהוָֽה</w>
             <pc type="sof-pasuq" xml:id="f050A-pc-32626">׃</pc>
@@ -325,8 +332,8 @@
             <w xml:id="f050A-w-32673">עַל־</w>
             <w xml:id="f050A-w-32674">נַפְשֹׁתֵיכֶֽם</w>
             <pc type="sof-pasuq" xml:id="f050A-pc-32674">׃</pc>
-            <milestone unit="section" subtype="pe" xml:id="f050A-s-Exodus-30-16"/>
           <lb xml:id="f050A-lb-1-13" n="13"/>
+            <milestone unit="parashah" subtype="petuchah" xml:id="f050A-p-Exodus-30-17"/>
             <milestone unit="verse" n="Exodus-30-17" xml:id="f050A-v-Exodus-30-17" facs="#f050A-zone-Exodus-30-17"/>
             <w xml:id="f050A-w-32675">וַיְדַבֵּ֥ר</w>
             <w xml:id="f050A-w-32676">יְהוָ֖ה</w>
@@ -397,9 +404,13 @@
             <w xml:id="f050A-w-32722">וְרַגְלֵיהֶ֖ם</w>
             <w xml:id="f050A-w-32723">וְלֹ֣א</w>
             <w xml:id="f050A-w-32724">יָמֻ֑תוּ</w>
+            <del xml:id="f050A-del-1-24" rend="erasure" next="#f050A-del-1-25"><gap reason="illegible"/></del>
           <lb xml:id="f050A-lb-1-25" n="25"/>
+            <del xml:id="f050A-del-1-25" rend="erasure" prev="#f050A-del-1-24" next="#f050A-del-1-26"><w>בגשתם</w> <w>אל־</w><w>המזבח</w> <w>לשרת</w></del>
           <lb xml:id="f050A-lb-1-26" n="26"/>
+            <del xml:id="f050A-del-1-26" rend="erasure" prev="#f050A-del-1-25" next="#f050A-del-1-27"><w>להקטיר</w> <w>אשה</w> <w>ליהוה</w><pc type="sof-pasuq">׃</pc></del>
           <lb xml:id="f050A-lb-1-27" n="27"/>
+            <del xml:id="f050A-del-1-27" rend="erasure" prev="#f050A-del-1-26"><w>ורחצו</w> <w>ידיהם</w> <w>ורגליהם</w> <w>ולא</w></del>
         <cb xml:id="f050A-cb-2" n="2"/>
           <lb xml:id="f050A-lb-2-1" n="1"/>
             <w xml:id="f050A-w-32725">וְהָיְתָ֨ה</w>
@@ -411,8 +422,8 @@
             <w xml:id="f050A-w-32730">וּלְזַרְע֖וֹ</w>
             <w xml:id="f050A-w-32731">לְדֹרֹתָֽם</w>
             <pc type="sof-pasuq" xml:id="f050A-pc-32731">׃</pc>
-            <milestone unit="section" subtype="pe" xml:id="f050A-s-Exodus-30-21"/>
           <lb xml:id="f050A-lb-2-3" n="3"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f050A-p-Exodus-30-22"/>
             <milestone unit="verse" n="Exodus-30-22" xml:id="f050A-v-Exodus-30-22" facs="#f050A-zone-Exodus-30-22"/>
             <w xml:id="f050A-w-32732">וַיְדַבֵּ֥ר</w>
             <w xml:id="f050A-w-32733">יְהוָ֖ה</w>
@@ -596,8 +607,8 @@
             <w xml:id="f050A-w-32859">וְנִכְרַ֖ת</w>
             <w xml:id="f050A-w-32860">מֵעַמָּֽיו</w>
             <pc type="sof-pasuq" xml:id="f050A-pc-32860">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f050A-s-Exodus-30-33"/>
           <lb xml:id="f050A-lb-3-6" n="6"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f050A-p-Exodus-30-34"/>
             <milestone unit="verse" n="Exodus-30-34" xml:id="f050A-v-Exodus-30-34" facs="#f050A-zone-Exodus-30-34"/>
             <w xml:id="f050A-w-32861">וַיֹּאמֶר֩</w>
             <w xml:id="f050A-w-32862">יְהוָ֨ה</w>
@@ -685,8 +696,8 @@
             <w xml:id="f050A-w-32920">וְנִכְרַ֖ת</w>
             <w xml:id="f050A-w-32921">מֵעַמָּֽיו</w>
             <pc type="sof-pasuq" xml:id="f050A-pc-32921">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f050A-s-Exodus-30-38"/>
           <lb xml:id="f050A-lb-3-22" n="22"/>
+            <milestone unit="parashah" subtype="petuchah" xml:id="f050A-p-Exodus-31-1"/>
             <milestone unit="verse" n="Exodus-31-1" xml:id="f050A-v-Exodus-31-1" facs="#f050A-zone-Exodus-31-1"/>
             <w xml:id="f050A-w-32922">וַיְדַבֵּ֥ר</w>
             <w xml:id="f050A-w-32923">יְהוָ֖ה</w>

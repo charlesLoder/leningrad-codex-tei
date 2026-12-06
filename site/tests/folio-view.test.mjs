@@ -8,6 +8,7 @@ import {
   buildViewData,
   chapterAndVerse,
   hashToKey,
+  isErasedLine,
   leafBounds,
   lineHtml,
   lineSummary,
@@ -99,7 +100,124 @@ describe('lineHtml', () => {
   });
 
   it('keeps a paragraph mark on a line with no words', () => {
-    assert.match(lineHtml({ n: '9', tokens: [], marks: [{ kind: 'section', subtype: 'pe' }] }), /section-tag.*פ/);
+    assert.equal(lineHtml({ n: '9', tokens: [], marks: [{ kind: 'section', subtype: 'pe' }] }), '');
+    assert.match(lineHtml({ n: '9', tokens: [], marks: [{ kind: 'section', subtype: 'samekh' }] }), /section-tag.*ס/);
+    assert.equal(
+      lineHtml({
+        n: '27',
+        tokens: [],
+        marks: [{ kind: 'section', subtype: 'pe' }],
+        metamarks: [
+          { text: 'פ', rend: 'start' },
+          { text: 'פ', rend: 'end' },
+        ],
+      }),
+      '<span class="metamark-line"><span class="metamark metamark-start">פ</span><span class="metamark metamark-end">פ</span></span>',
+    );
+    assert.equal(
+      lineHtml({
+        n: '1',
+        tokens: [],
+        marks: [{ kind: 'section', subtype: 'pe' }],
+        metamarks: [{ text: 'פ', rend: 'center' }],
+      }),
+      '<span class="metamark-line"><span class="metamark metamark-center">פ</span></span>',
+    );
+  });
+
+  const erasure = (text, illegible = false) => ({ text, kind: 'erasure', marks: [], verse: null, illegible });
+
+  it('strikes through erased words outside the verse runs', () => {
+    const html = lineHtml({ n: '13', marks: [], tokens: [word('פה', 'Judg 18:3'), erasure('ויאמר')] });
+    assert.equal(
+      html,
+      '<span class="verse-run" data-verse="Judg 18:3">פה</span> ' +
+        '<span class="erasure"><del class="erased-text" title="Erased by the scribe">ויאמר</del></span>',
+    );
+  });
+
+  it('splits a verse run around an erasure', () => {
+    const html = lineHtml({ n: '1', marks: [], tokens: [word('א', 'Gen 1:1'), erasure('', true), word('ב', 'Gen 1:1')] });
+    assert.equal((html.match(/class="verse-run"/g) ?? []).length, 2);
+    assert.match(html, /<span class="erased-gap" role="img" aria-label="Erased text that cannot be read"/);
+  });
+
+  it('wraps one damaged span around the damaged words and keeps it in the verse run', () => {
+    const damaged = (text) => ({ ...word(text, 'Lev 25:50'), damage: 'tape' });
+    const html = lineHtml({
+      n: '21',
+      marks: [],
+      tokens: [word('א', 'Lev 25:50'), damaged('בְּמִסְפַּ֣ר'), damaged('שָׁנִים')],
+    });
+    assert.equal((html.match(/class="verse-run"/g) ?? []).length, 1);
+    assert.equal((html.match(/class="damaged"/g) ?? []).length, 1);
+    assert.match(
+      html,
+      /<span class="damaged" title="Text obscured by tape">בְּמִסְפַּ֣ר שָׁנִים<\/span>/,
+    );
+  });
+
+  it('splits the damaged span at an undamaged token', () => {
+    const damaged = (text) => ({ ...word(text, 'Lev 25:50'), damage: 'tape' });
+    const html = lineHtml({
+      n: '21',
+      marks: [],
+      tokens: [damaged('א'), word('ב', 'Lev 25:50'), damaged('ג')],
+    });
+    assert.equal((html.match(/class="damaged"/g) ?? []).length, 2);
+  });
+
+  it('renders <c rend="..."> segments inside a word', () => {
+    const html = lineHtml({
+      n: '1',
+      marks: [],
+      tokens: [
+        {
+          ...word('גָּח֜וֹן', 'Lev 11:42'),
+          segments: [{ text: 'גָּח֜' }, { text: 'וֹ', rend: 'large' }, { text: 'ן' }],
+        },
+        {
+          ...word('אֹ֖רֶן', 'Isa 44:14'),
+          segments: [{ text: 'אֹ֖רֶ' }, { text: 'ן', rend: 'small' }],
+        },
+        {
+          ...word('מְנַשֶּׁ֜ה', 'Judg 18:30'),
+          segments: [{ text: 'מְ' }, { text: 'נַ', rend: 'superscript' }, { text: 'שֶּׁ֜ה' }],
+        },
+      ],
+    });
+    assert.match(html, /גָּח֜<span class="char-large">וֹ<\/span>ן/);
+    assert.match(html, /אֹ֖רֶ<span class="char-small">ן<\/span>/);
+    assert.match(html, /מְ<span class="char-superscript">נַ<\/span>שֶּׁ֜ה/);
+  });
+
+  it('wraps unclear words in an unclear span inside the verse run', () => {
+    const unclear = (text, reason = 'illegible') => ({ ...word(text, '2 Sam 3:3'), unclear: reason });
+    const html = lineHtml({
+      n: '14',
+      marks: [],
+      tokens: [word('אֵ֖שֶׁת', '2 Sam 3:3'), unclear('נָבָ֣ל')],
+    });
+    assert.equal((html.match(/class="verse-run"/g) ?? []).length, 1);
+    assert.match(html, /<span class="unclear" title="Unclear reading \(illegible\)">נָבָ֣ל<\/span>/);
+  });
+
+  it('fills a line that has only an illegible erasure', () => {
+    const l = { n: '4', marks: [], tokens: [erasure('', true)] };
+    assert.ok(isErasedLine(l));
+    assert.match(lineHtml(l), /class="erased-gap whole"/);
+    assert.ok(!isErasedLine({ n: '5', marks: [], tokens: [erasure('', true), word('א', 'Gen 1:1')] }));
+  });
+
+  it('draws a gap before the words when the TEI has it first', () => {
+    const token = { ...erasure('אשר', true), parts: [null, 'אשר'] };
+    const html = lineHtml({ n: '1', marks: [], tokens: [token] });
+    assert.ok(html.indexOf('erased-gap') < html.indexOf('erased-text'));
+  });
+
+  it('gives an erasure no verse number or verse line', () => {
+    const l = { n: '1', marks: [], tokens: [erasure('מחשבות')] };
+    assert.deepEqual(lineVerseNumbers(l), []);
   });
 });
 

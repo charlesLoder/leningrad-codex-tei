@@ -51,6 +51,12 @@
       </sourceDesc>
     </fileDesc>
     <revisionDesc>
+      <change when="2026-12-04" who="#contrib-charles-w-loder">
+      Encode column-boundary petuchah markers (&lt;metamark&gt;) on blank initial and final lines.
+      </change>
+      <change when="2026-12-04" who="#contrib-charles-w-loder">
+      Convert section milestones to start-of-parashah milestones (#1177).
+      </change>
       <change when="2026-11-09" who="#contrib-charles-w-loder">
       Add photo credit to the titleStmt: photographs courtesy of Bruce Zuckerman, West Semitic Research, with the collaboration of the Ancient Biblical Manuscript Center.
       </change>
@@ -267,6 +273,7 @@
         <ab>
         <cb xml:id="f305B-cb-1" n="1"/>
           <lb xml:id="f305B-lb-1-1" n="1"/>
+            <milestone unit="parashah" subtype="petuchah" xml:id="f305B-p-Hosea-5-15"/>
             <milestone unit="verse" n="Hosea-5-15" xml:id="f305B-v-Hosea-5-15" facs="#f305B-zone-Hosea-5-15"/>
             <w xml:id="f305B-w-208087">עַ֥ד</w>
             <w xml:id="f305B-w-208088">אֲשֶֽׁר־</w>
@@ -429,9 +436,11 @@
             <w xml:id="f305B-w-208198">עַמִּֽי</w>
             <pc type="sof-pasuq" xml:id="f305B-pc-208198">׃</pc>
           <lb xml:id="f305B-lb-1-27" n="27"/>
-            <milestone unit="section" subtype="pe" xml:id="f305B-s-Hosea-6-11"/>
+            <metamark target="#f305B-p-Hosea-7-1" place="inline" rend="start">׆</metamark>
+            <metamark target="#f305B-p-Hosea-7-1" place="inline" rend="end">׆</metamark>
         <cb xml:id="f305B-cb-2" n="2"/>
           <lb xml:id="f305B-lb-2-1" n="1"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f305B-p-Hosea-7-1"/>
             <milestone unit="verse" n="Hosea-7-1" xml:id="f305B-v-Hosea-7-1" facs="#f305B-zone-Hosea-7-1"/>
             <w xml:id="f305B-w-208199">כְּרָפְאִ֣י</w>
             <w xml:id="f305B-w-208200">לְיִשְׂרָאֵ֗ל</w>
@@ -625,8 +634,8 @@
             <w xml:id="f305B-w-208334">כְּשֵׁ֖מַע</w>
             <w xml:id="f305B-w-208335">לַעֲדָתָֽם</w>
             <pc type="sof-pasuq" xml:id="f305B-pc-208335">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f305B-s-Hosea-7-12"/>
           <lb xml:id="f305B-lb-3-6" n="6"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f305B-p-Hosea-7-13"/>
             <milestone unit="verse" n="Hosea-7-13" xml:id="f305B-v-Hosea-7-13" facs="#f305B-zone-Hosea-7-13"/>
             <w xml:id="f305B-w-208336">א֤וֹי</w>
             <w xml:id="f305B-w-208337">לָהֶם֙</w>

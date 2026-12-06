@@ -47,8 +47,14 @@
       </sourceDesc>
     </fileDesc>
     <revisionDesc>
+      <change when="2026-12-04" who="#contrib-charles-w-loder">
+      Convert section milestones to start-of-parashah milestones (#1177).
+      </change>
       <change when="2026-11-09" who="#contrib-charles-w-loder">
       Add photo credit to the titleStmt: photographs courtesy of Bruce Zuckerman, West Semitic Research, with the collaboration of the Ancient Biblical Manuscript Center.
+      </change>
+      <change when="2026-11-07" who="#contrib-charles-w-loder">
+      Encoded scribal erasures as del rend="erasure". Readable erased words are w (no xml:id), with the consonants and only the marks that can be seen. Erasures over more than one line are joined with next/prev.
       </change>
       <change when="2026-11-04" who="#contrib-charles-w-loder">Added 26 verse zones (96 line segments) from Masoretica HTR page n580.
         <ptr type="zones" target="https://www.masoretica.org/htr/leningrad/n580.json"/>
@@ -238,6 +244,7 @@
         <ab>
         <cb xml:id="f291A-cb-1" n="1"/>
           <lb xml:id="f291A-lb-1-1" n="1"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f291A-p-Ezekiel-27-35"/>
             <milestone unit="verse" n="Ezekiel-27-35" xml:id="f291A-v-Ezekiel-27-35"/>
             <w xml:id="f291A-w-198347">פָּנִֽים</w>
             <pc type="sof-pasuq" xml:id="f291A-pc-198347">׃</pc>
@@ -254,8 +261,8 @@
             <w xml:id="f291A-w-198355">עַד־</w>
             <w xml:id="f291A-w-198356">עוֹלָֽם</w>
             <pc type="sof-pasuq" xml:id="f291A-pc-198356">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f291A-s-Ezekiel-27-36"/>
           <lb xml:id="f291A-lb-1-4" n="4"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f291A-p-Ezekiel-28-1"/>
             <milestone unit="verse" n="Ezekiel-28-1" xml:id="f291A-v-Ezekiel-28-1" facs="#f291A-zone-Ezekiel-28-1"/>
             <w xml:id="f291A-w-198357">וַיְהִ֥י</w>
             <w xml:id="f291A-w-198358">דְבַר־</w>
@@ -338,7 +345,7 @@
           <lb xml:id="f291A-lb-1-17" n="17"/>
             <w xml:id="f291A-w-198414">בְּחֵילֶֽךָ</w>
             <pc type="sof-pasuq" xml:id="f291A-pc-198414">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f291A-s-Ezekiel-28-5"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f291A-p-Ezekiel-28-6"/>
             <milestone unit="verse" n="Ezekiel-28-6" xml:id="f291A-v-Ezekiel-28-6" facs="#f291A-zone-Ezekiel-28-6"/>
             <w xml:id="f291A-w-198415">לָכֵ֕ן</w>
             <w xml:id="f291A-w-198416">כֹּ֥ה</w>
@@ -417,8 +424,8 @@
             <w xml:id="f291A-w-198468">אֲדֹנָ֥י</w>
             <w xml:id="f291A-w-198469">יְהוִֽה</w>
             <pc type="sof-pasuq" xml:id="f291A-pc-198469">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f291A-s-Ezekiel-28-10"/>
           <lb xml:id="f291A-lb-2-3" n="3"/>
+            <milestone unit="parashah" subtype="petuchah" xml:id="f291A-p-Ezekiel-28-11"/>
             <milestone unit="verse" n="Ezekiel-28-11" xml:id="f291A-v-Ezekiel-28-11" facs="#f291A-zone-Ezekiel-28-11"/>
             <w xml:id="f291A-w-198470">וַיְהִ֥י</w>
             <w xml:id="f291A-w-198471">דְבַר־</w>
@@ -533,7 +540,9 @@
             <w xml:id="f291A-w-198551">וָֽאַבֶּדְךָ֙</w>
             <w xml:id="f291A-w-198552">כְּר֣וּב</w>
             <w xml:id="f291A-w-198553">הַסֹּכֵ֔ךְ</w>
+            <del xml:id="f291A-del-2-22" rend="erasure" next="#f291A-del-2-23"><w>מתוך</w></del>
           <lb xml:id="f291A-lb-2-23" n="23"/>
+            <del xml:id="f291A-del-2-23" rend="erasure" prev="#f291A-del-2-22"><w>הסכך</w></del>
             <w xml:id="f291A-w-198554">מִתּ֖וֹךְ</w>
             <w xml:id="f291A-w-198555">אַבְנֵי־</w>
             <w xml:id="f291A-w-198556">אֵֽשׁ</w>
@@ -599,8 +608,8 @@
             <w xml:id="f291A-w-198599">עוֹלָֽם</w>
             <pc type="sof-pasuq" xml:id="f291A-pc-198599">׃</pc>
           <lb xml:id="f291A-lb-3-7" n="7"/>
-            <milestone unit="section" subtype="pe" xml:id="f291A-s-Ezekiel-28-19"/>
           <lb xml:id="f291A-lb-3-8" n="8"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f291A-p-Ezekiel-28-20"/>
             <milestone unit="verse" n="Ezekiel-28-20" xml:id="f291A-v-Ezekiel-28-20" facs="#f291A-zone-Ezekiel-28-20"/>
             <w xml:id="f291A-w-198600">וַיְהִ֥י</w>
             <w xml:id="f291A-w-198601">דְבַר־</w>
@@ -690,8 +699,8 @@
             <w xml:id="f291A-w-198663">אֲדֹנָ֥י</w>
             <w xml:id="f291A-w-198664">יְהוִֽה</w>
             <pc type="sof-pasuq" xml:id="f291A-pc-198664">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f291A-s-Ezekiel-28-24"/>
           <lb xml:id="f291A-lb-3-23" n="23"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f291A-p-Ezekiel-28-25"/>
             <milestone unit="verse" n="Ezekiel-28-25" xml:id="f291A-v-Ezekiel-28-25" facs="#f291A-zone-Ezekiel-28-25"/>
             <w xml:id="f291A-w-198665">כֹּֽה־</w>
             <w xml:id="f291A-w-198666">אָמַר֮</w>

@@ -37,20 +37,98 @@
         <moduleRef key="textstructure" include="TEI text body div"/>
 
         <!-- Module 4: Core Elements (Milestones & Prose) -->
-        <moduleRef key="core" include="p title pb cb lb milestone ptr name label graphic desc"/>
+        <moduleRef key="core" include="p title pb cb lb milestone ptr name label graphic desc del gap unclear"/>
 
         <!-- Module 4a: Facsimile (one surface per folio side; scripts/zones.py adds
              the Archive.org graphic and one zone per verse, holding one child
-             zone per line segment, in Archive.org image pixels) -->
-        <moduleRef key="transcr" include="facsimile surface zone"/>
+             zone per line segment, in Archive.org image pixels).
+             transcr also gives damageSpan: hand edits (not a pipeline stage)
+             mark text obscured but still legible, e.g. by tape. Mark the
+             start of the damaged span with damageSpan (@agent names the
+             cause, e.g. "tape"; @spanTo points at the anchor that ends the
+             span). The damaged words keep their xml:id: they are biblical
+             text and stay in the index. damageSpan and anchor are empty. -->
+        <moduleRef key="transcr" include="facsimile surface zone damageSpan metamark"/>
 
         <!-- Module 5: Words and punctuation (generate-tei splits trailing
              sof-pasuq / paseq off each UXLC atom into pc; w keeps the atom) -->
-        <moduleRef key="analysis" include="w pc"/>
-        <moduleRef key="link" include="ab"/>
+        <moduleRef key="analysis" include="w pc c"/>
+        <!-- linking also gives att.global.linking (@next/@prev on del);
+             anchor marks the end of a damageSpan -->
+        <moduleRef key="linking" include="ab anchor"/>
 
-        <!-- Custom constraint: 'unit' is required on milestones; 'n' is required
-             on verse milestones only (section milestones are identified by xml:id) -->
+        <!-- Erasures (hand edits, not a pipeline stage): one del per line,
+             so lb stays a child of ab. An erasure over more than one line
+             joins its parts with @next/@prev. Readable erased words are
+             w (no xml:id: they have no UXLC atom), with the consonants
+             and only the marks that can be seen (e.g. rafe); a
+             visible sof pasuq is pc. Text that cannot be read is
+             gap reason="illegible". A w in a del is not part of the
+             biblical text: consumers must skip it. -->
+        <elementSpec ident="del" mode="change">
+          <constraintSpec ident="del-content" scheme="schematron" mode="add">
+            <constraint>
+              <sch:rule xmlns:sch="http://purl.oclc.org/dsdl/schematron" context="tei:del">
+                <sch:assert test="not(.//tei:lb or .//tei:cb or .//tei:milestone)">A del must not contain lb, cb or milestone.</sch:assert>
+                <sch:assert test="not(.//tei:w[@xml:id] or .//tei:pc[@xml:id])">A w or pc in a del must not have an xml:id (it has no UXLC atom).</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <attList>
+            <attDef ident="rend" mode="change" usage="req">
+              <valList type="closed">
+                <valItem ident="erasure"/>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <!-- Uncertain readings (hand edits, not a pipeline stage): wrap
+             one or more words on a single line in unclear (keeping lb, cb,
+             and milestone as children of ab). Unlike del, a w inside
+             unclear keeps its xml:id because it is biblical text. -->
+        <elementSpec ident="unclear" mode="change">
+          <constraintSpec ident="unclear-content" scheme="schematron" mode="add">
+            <constraint>
+              <sch:rule xmlns:sch="http://purl.oclc.org/dsdl/schematron" context="tei:unclear">
+                <sch:assert test="not(.//tei:lb or .//tei:cb or .//tei:milestone)">An unclear must not contain lb, cb or milestone.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+        </elementSpec>
+
+        <!-- Column-boundary petuchah markers (hand edits, not a pipeline stage):
+             scribal פ (U+05E4) or inverted nun ׆ (U+05C6) on an otherwise blank
+             column-initial or column-final line. Linked to the parashah
+             milestone via @target; @rend gives RTL position within the line. -->
+        <elementSpec ident="metamark" mode="change">
+          <constraintSpec ident="metamark-content" scheme="schematron" mode="add">
+            <constraint>
+              <sch:rule xmlns:sch="http://purl.oclc.org/dsdl/schematron" context="tei:metamark">
+                <sch:assert test="not(.//tei:lb or .//tei:cb or .//tei:milestone)">A metamark must not contain lb, cb or milestone.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
+          <attList>
+            <attDef ident="place" mode="change" usage="req">
+              <valList type="closed">
+                <valItem ident="inline"/>
+              </valList>
+            </attDef>
+            <attDef ident="rend" mode="change" usage="req">
+              <valList type="closed">
+                <valItem ident="start"/>
+                <valItem ident="center"/>
+                <valItem ident="end"/>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <!-- Custom constraint: 'unit' is required on milestones ('verse' or
+             'parashah'); 'n' is required on verse milestones only (parashah
+             milestones mark the start of a parashah, carry @subtype
+             'petuchah' or 'setuma', and are identified by xml:id) -->
         <elementSpec ident="milestone" mode="change">
           <constraintSpec ident="milestone-verse-n" scheme="schematron" mode="add">
             <constraint>
@@ -59,8 +137,20 @@
               </sch:rule>
             </constraint>
           </constraintSpec>
+          <constraintSpec ident="milestone-parashah-subtype" scheme="schematron" mode="add">
+            <constraint>
+              <sch:rule xmlns:sch="http://purl.oclc.org/dsdl/schematron" context="tei:milestone[@unit='parashah']">
+                <sch:assert test="@subtype = ('petuchah', 'setuma')">A parashah milestone must have @subtype 'petuchah' or 'setuma'.</sch:assert>
+              </sch:rule>
+            </constraint>
+          </constraintSpec>
           <attList>
-            <attDef ident="unit" mode="change" usage="req"/>
+            <attDef ident="unit" mode="change" usage="req">
+              <valList type="closed">
+                <valItem ident="verse"/>
+                <valItem ident="parashah"/>
+              </valList>
+            </attDef>
           </attList>
         </elementSpec>
 
@@ -71,6 +161,21 @@
                 <valItem ident="sof-pasuq"/>
                 <valItem ident="paseq"/>
                 <valItem ident="inverted-nun"/>
+              </valList>
+            </attDef>
+          </attList>
+        </elementSpec>
+
+        <!-- Special letter sizing/positioning within a word (large, small,
+             or suspended/superscript letters from UXLC transcription notes
+             5, 6, and 7). -->
+        <elementSpec ident="c" mode="change">
+          <attList>
+            <attDef ident="rend" mode="change" usage="req">
+              <valList type="closed">
+                <valItem ident="large"/>
+                <valItem ident="small"/>
+                <valItem ident="superscript"/>
               </valList>
             </attDef>
           </attList>

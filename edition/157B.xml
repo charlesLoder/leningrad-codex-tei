@@ -51,6 +51,12 @@
       </sourceDesc>
     </fileDesc>
     <revisionDesc>
+      <change when="2026-12-04" who="#contrib-charles-w-loder">
+      Encode column-boundary petuchah markers (&lt;metamark&gt;) on blank initial and final lines.
+      </change>
+      <change when="2026-12-04" who="#contrib-charles-w-loder">
+      Convert section milestones to start-of-parashah milestones (#1177).
+      </change>
       <change when="2026-11-09" who="#contrib-charles-w-loder">
       Add photo credit to the titleStmt: photographs courtesy of Bruce Zuckerman, West Semitic Research, with the collaboration of the Ancient Biblical Manuscript Center.
       </change>
@@ -240,6 +246,7 @@
         <ab>
         <cb xml:id="f157B-cb-1" n="1"/>
           <lb xml:id="f157B-lb-1-1" n="1"/>
+            <milestone unit="parashah" subtype="petuchah" xml:id="f157B-p-Samuel_1-14-28"/>
             <milestone unit="verse" n="Samuel_1-14-28" xml:id="f157B-v-Samuel_1-14-28" facs="#f157B-zone-Samuel_1-14-28"/>
             <w xml:id="f157B-w-105157">אָבִ֤יךָ</w>
             <w xml:id="f157B-w-105158">אֶת־</w>
@@ -407,9 +414,11 @@
             <w xml:id="f157B-w-105281">לַֽיהוָֽה</w>
             <pc type="sof-pasuq" xml:id="f157B-pc-105281">׃</pc>
           <lb xml:id="f157B-lb-1-27" n="27"/>
-            <milestone unit="section" subtype="pe" xml:id="f157B-s-Samuel_1-14-35"/>
+            <metamark target="#f157B-p-Samuel_1-14-36" place="inline" rend="start">פ</metamark>
+            <metamark target="#f157B-p-Samuel_1-14-36" place="inline" rend="end">פ</metamark>
         <cb xml:id="f157B-cb-2" n="2"/>
           <lb xml:id="f157B-lb-2-1" n="1"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f157B-p-Samuel_1-14-36"/>
             <milestone unit="verse" n="Samuel_1-14-36" xml:id="f157B-v-Samuel_1-14-36" facs="#f157B-zone-Samuel_1-14-36"/>
             <w xml:id="f157B-w-105282">וַיֹּ֣אמֶר</w>
             <w xml:id="f157B-w-105283">שָׁא֡וּל</w>
@@ -437,7 +446,7 @@
             <w xml:id="f157B-w-105300">בְּעֵינֶ֖יךָ</w>
           <lb xml:id="f157B-lb-2-5" n="5"/>
             <w xml:id="f157B-w-105301">עֲשֵׂ֑ה</w>
-            <milestone unit="section" subtype="samekh" xml:id="f157B-s-Samuel_1-14-36"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f157B-p-Samuel_1-14-36-2"/>
             <w xml:id="f157B-w-105302">וַיֹּ֙אמֶר֙</w>
             <w xml:id="f157B-w-105303">הַכֹּהֵ֔ן</w>
           <lb xml:id="f157B-lb-2-6" n="6"/>
@@ -534,7 +543,7 @@
             <w xml:id="f157B-w-105372">בְּעֵינֶ֖יךָ</w>
             <w xml:id="f157B-w-105373">עֲשֵֽׂה</w>
             <pc type="sof-pasuq" xml:id="f157B-pc-105373">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f157B-s-Samuel_1-14-40"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f157B-p-Samuel_1-14-41"/>
             <milestone unit="verse" n="Samuel_1-14-41" xml:id="f157B-v-Samuel_1-14-41" facs="#f157B-zone-Samuel_1-14-41"/>
             <w xml:id="f157B-w-105374">וַיֹּ֣אמֶר</w>
           <lb xml:id="f157B-lb-2-21" n="21"/>
@@ -652,8 +661,8 @@
             <w xml:id="f157B-w-105459">וְלֹא־</w>
             <w xml:id="f157B-w-105460">מֵֽת</w>
             <pc type="sof-pasuq" xml:id="f157B-pc-105460">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f157B-s-Samuel_1-14-45"/>
           <lb xml:id="f157B-lb-3-12" n="12"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f157B-p-Samuel_1-14-46"/>
             <milestone unit="verse" n="Samuel_1-14-46" xml:id="f157B-v-Samuel_1-14-46" facs="#f157B-zone-Samuel_1-14-46"/>
             <w xml:id="f157B-w-105461">וַיַּ֣עַל</w>
             <w xml:id="f157B-w-105462">שָׁא֔וּל</w>
@@ -708,7 +717,7 @@
           <lb xml:id="f157B-lb-3-21" n="21"/>
             <w xml:id="f157B-w-105497">שֹׁסֵֽהוּ</w>
             <pc type="sof-pasuq" xml:id="f157B-pc-105497">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f157B-s-Samuel_1-14-48"/>
+            <milestone unit="parashah" subtype="setuma" xml:id="f157B-p-Samuel_1-14-49"/>
             <milestone unit="verse" n="Samuel_1-14-49" xml:id="f157B-v-Samuel_1-14-49" facs="#f157B-zone-Samuel_1-14-49"/>
             <w xml:id="f157B-w-105498">וַיִּֽהְיוּ֙</w>
             <w xml:id="f157B-w-105499">בְּנֵ֣י</w>

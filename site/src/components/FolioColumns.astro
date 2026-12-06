@@ -1,7 +1,7 @@
 ---
-import ManuscriptColumn from './ManuscriptColumn.astro';
-import Button from './Button.astro';
 import type { TeiColumn } from '../lib/tei';
+import Button from './Button.astro';
+import ManuscriptColumn from './ManuscriptColumn.astro';
 
 interface Props {
   columns: TeiColumn[];
@@ -54,6 +54,8 @@ const ruler = columns.findLastIndex((c) => fifths(c) === Math.max(...columns.map
 
     display: grid;
     grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    max-width: fit-content;
+    margin: 0 auto;
     column-gap: var(--col-gap);
     align-content: center;
     min-height: var(--avail);
