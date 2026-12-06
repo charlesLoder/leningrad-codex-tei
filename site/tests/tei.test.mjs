@@ -256,3 +256,30 @@ describe('unclear parsing', () => {
     assert.equal(c.unclear, 'unclear');
   });
 });
+
+describe('special letter parsing', () => {
+  it('parses <c rend="..."> inside <w> into segments while preserving text', () => {
+    const xml = `<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body><div type="edition">
+      <cb n="1"/><lb n="1"/>
+      <milestone unit="verse" n="Leviticus-11-42"/>
+      <w xml:id="w1">גָּח֜<c rend="large">וֹ</c>ן</w>
+      <w xml:id="w2">אֹ֖רֶ<c rend="small">ן</c></w>
+      <w xml:id="w3">מְ<c rend="superscript">נַ</c>שֶּׁ֜ה</w>
+      <w xml:id="w4">רגיל</w>
+    </div></body></text></TEI>`;
+    const [a, b, c, d] = parseFolioXml(xml).columns[0].lines[0].tokens;
+    assert.equal(a.text, 'גָּח֜וֹן');
+    assert.deepEqual(a.segments, [
+      { text: 'גָּח֜' },
+      { text: 'וֹ', rend: 'large' },
+      { text: 'ן' },
+    ]);
+    assert.deepEqual(b.segments, [{ text: 'אֹ֖רֶ' }, { text: 'ן', rend: 'small' }]);
+    assert.deepEqual(c.segments, [
+      { text: 'מְ' },
+      { text: 'נַ', rend: 'superscript' },
+      { text: 'שֶּׁ֜ה' },
+    ]);
+    assert.equal(d.segments, undefined);
+  });
+});
