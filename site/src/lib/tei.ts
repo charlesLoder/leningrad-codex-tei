@@ -24,6 +24,13 @@ export interface Metamark {
 
 export type InlineMark = VerseMark | SectionMark;
 
+export type CharRend = 'large' | 'small' | 'superscript';
+
+export interface WordSegment {
+  text: string;
+  rend?: CharRend;
+}
+
 export interface Token {
   text: string;
   /** `erasure` is a `<del rend="erasure">`: writing the scribe erased. It is not verse text. */
@@ -31,6 +38,8 @@ export interface Token {
   marks: InlineMark[];
   /** Always null for an erasure. */
   verse: string | null;
+  /** Set when a `<w>` contains `<c rend="...">` elements for large, small, or suspended letters. */
+  segments?: WordSegment[];
   /** Set when the token sits in a `<damageSpan>`: the agent of the damage (e.g. "tape"). The text is still verse text. */
   damage?: string;
   /** Set when the token sits in an `<unclear>` element: the `@reason` (e.g. "illegible"), or "unclear" if omitted. The text is still verse text. */
@@ -135,6 +144,40 @@ function innerText(children: unknown[]): string {
     }
   }
   return s;
+}
+
+const CHAR_RENDS = new Set<CharRend>(['large', 'small', 'superscript']);
+
+function wordSegments(children: OrderedNode[]): WordSegment[] | undefined {
+  let hasChar = false;
+  const segments: WordSegment[] = [];
+  for (const child of children) {
+    if (!child || typeof child !== 'object') continue;
+    if ('#text' in child && typeof child['#text'] === 'string') {
+      const t = child['#text'];
+      if (t) segments.push({ text: t });
+    } else if ('c' in child && Array.isArray(child['c'])) {
+      const t = innerText(child['c']);
+      const rend = nodeAttrs(child)['rend'] as CharRend | undefined;
+      if (t) {
+        if (rend && CHAR_RENDS.has(rend)) {
+          hasChar = true;
+          segments.push({ text: t, rend });
+        } else {
+          segments.push({ text: t });
+        }
+      }
+    } else {
+      for (const [key, value] of Object.entries(child)) {
+        if (key === ':@' || key === '#text') continue;
+        if (Array.isArray(value)) {
+          const t = innerText(value);
+          if (t) segments.push({ text: t });
+        }
+      }
+    }
+  }
+  return hasChar ? segments : undefined;
 }
 
 function childrenOf(node: OrderedNode, tag: string): OrderedNode[] {
@@ -479,6 +522,10 @@ export function parseFolioXml(xml: string): FolioDoc {
         kind = t === 'paseq' || t === 'inverted-nun' ? t : 'sof-pasuq';
       }
       const token: Token = { text, kind, marks: pending, verse: currentVerse };
+      if (kind === 'w') {
+        const segments = wordSegments(tok.children);
+        if (segments) token.segments = segments;
+      }
       if (damageAgent) token.damage = damageAgent;
       if (tok.unclear) token.unclear = tok.unclear;
       currentLine.tokens.push(token);

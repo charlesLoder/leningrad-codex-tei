@@ -167,6 +167,30 @@ describe('lineHtml', () => {
     assert.equal((html.match(/class="damaged"/g) ?? []).length, 2);
   });
 
+  it('renders <c rend="..."> segments inside a word', () => {
+    const html = lineHtml({
+      n: '1',
+      marks: [],
+      tokens: [
+        {
+          ...word('גָּח֜וֹן', 'Lev 11:42'),
+          segments: [{ text: 'גָּח֜' }, { text: 'וֹ', rend: 'large' }, { text: 'ן' }],
+        },
+        {
+          ...word('אֹ֖רֶן', 'Isa 44:14'),
+          segments: [{ text: 'אֹ֖רֶ' }, { text: 'ן', rend: 'small' }],
+        },
+        {
+          ...word('מְנַשֶּׁ֜ה', 'Judg 18:30'),
+          segments: [{ text: 'מְ' }, { text: 'נַ', rend: 'superscript' }, { text: 'שֶּׁ֜ה' }],
+        },
+      ],
+    });
+    assert.match(html, /גָּח֜<span class="char-large">וֹ<\/span>ן/);
+    assert.match(html, /אֹ֖רֶ<span class="char-small">ן<\/span>/);
+    assert.match(html, /מְ<span class="char-superscript">נַ<\/span>שֶּׁ֜ה/);
+  });
+
   it('wraps unclear words in an unclear span inside the verse run', () => {
     const unclear = (text, reason = 'illegible') => ({ ...word(text, '2 Sam 3:3'), unclear: reason });
     const html = lineHtml({

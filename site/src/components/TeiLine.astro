@@ -207,6 +207,22 @@ const erased = isErasedLine(line);
     margin-inline-start: auto;
   }
 
+  /* Special letter sizing and positioning (<c rend="...">). */
+  .he :global(.char-large) {
+    font-size: 1.4em;
+    line-height: 0;
+  }
+
+  .he :global(.char-small) {
+    font-size: 0.78em;
+  }
+
+  .he :global(.char-superscript) {
+    font-size: 0.85em;
+    vertical-align: 0.3em;
+    line-height: 0;
+  }
+
   /* To the right of the line, where a Hebrew line starts. It takes no space, so the toggle moves no text. */
   .verse-nums {
     position: absolute;
