@@ -109,6 +109,14 @@ const erased = isErasedLine(line);
     text-decoration-color: var(--faint);
   }
 
+  /* Setuma blank (<space dim="horizontal">): fixed width, so it keeps its size when the codex justifies a line. About 3em by the verse zones. */
+  .he :global(.tei-space) {
+    display: inline-block;
+    width: 3em;
+    height: 1em;
+    vertical-align: middle;
+  }
+
   .he :global(.erased-gap) {
     display: inline-block;
     width: 2.5em;

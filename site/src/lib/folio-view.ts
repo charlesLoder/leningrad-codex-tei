@@ -144,23 +144,33 @@ export function erasureHtml(t: Token, whole = false): string {
   return `<span class="erasure">${parts.map((p) => (p === null ? gap : text(p))).join(' ')}</span>`;
 }
 
-/** True when a line holds only erasures that cannot be read, e.g. a fully erased line. */
-export const isErasedLine = (line: TeiLine): boolean =>
-  line.tokens.length > 0 && line.tokens.every((t) => t.kind === 'erasure' && !t.text);
+/**
+ * True when a line holds only erasures that cannot be read, e.g. a fully erased line.
+ * A setuma blank holds no text either way, so it does not count.
+ */
+export const isErasedLine = (line: TeiLine): boolean => {
+  const texts = line.tokens.filter((t) => t.kind !== 'space');
+  return texts.length > 0 && texts.every((t) => t.kind === 'erasure' && !t.text);
+};
 
 /**
  * One manuscript line as HTML. Words of the same verse share a `.verse-run`, so
  * a highlight also covers the spaces between them. No space follows a maqaf or
- * comes before a sof pasuq. An erasure stands outside the verse runs.
+ * comes before a sof pasuq. An erasure stands outside the verse runs. A setuma
+ * blank (`.tei-space`) also stands outside them, between the verse runs or at
+ * the start of the line, and takes the place of the plain space between runs:
+ * the highlight does not cover the blank.
  */
 export function lineHtml(line: TeiLine): string {
   const whole = isErasedLine(line);
-  const runs: { verse: string | null; tokens: Token[]; erasure: boolean }[] = [];
+  const runs: { verse: string | null; tokens: Token[]; erasure: boolean; space: boolean }[] = [];
   for (const token of line.tokens) {
     const last = runs[runs.length - 1];
     const erasure = token.kind === 'erasure';
-    if (last && !erasure && !last.erasure && last.verse === token.verse) last.tokens.push(token);
-    else runs.push({ verse: token.verse, tokens: [token], erasure });
+    const space = token.kind === 'space';
+    if (space) runs.push({ verse: null, tokens: [token], erasure: false, space: true });
+    else if (last && !last.space && !erasure && !last.erasure && last.verse === token.verse) last.tokens.push(token);
+    else runs.push({ verse: token.verse, tokens: [token], erasure, space: false });
   }
   const tokenHtml = (t: Token): string => {
     const text = escapeHtml(t.text);
@@ -200,9 +210,13 @@ export function lineHtml(line: TeiLine): string {
   };
   let html = '';
   runs.forEach((run, r) => {
+    if (run.space) {
+      html += '<span class="tei-space" aria-hidden="true"></span>';
+      return;
+    }
     if (run.erasure) {
       html += erasureHtml(run.tokens[0], whole);
-      if (r < runs.length - 1) html += ' ';
+      if (r < runs.length - 1 && !runs[r + 1].space) html += ' ';
       return;
     }
     const chunks = chunkTokens(run.tokens);
@@ -224,7 +238,7 @@ export function lineHtml(line: TeiLine): string {
     });
     html += `<span class="verse-run" data-verse="${escapeHtml(run.verse ?? '')}">${body}</span>`;
     const lastToken = run.tokens[run.tokens.length - 1];
-    if (r < runs.length - 1 && !noSpaceAfter(lastToken)) html += ' ';
+    if (r < runs.length - 1 && !runs[r + 1].space && !noSpaceAfter(lastToken)) html += ' ';
   });
   for (const mark of line.marks) {
     const s = sectionHtml(mark.subtype);

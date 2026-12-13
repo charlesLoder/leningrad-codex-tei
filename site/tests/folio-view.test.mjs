@@ -94,6 +94,36 @@ describe('lineHtml', () => {
     );
   });
 
+  it('puts a setuma blank at the start of the line, outside the verse run', () => {
+    const blank = { text: '', kind: 'space', marks: [], verse: null };
+    const html = lineHtml({
+      n: '3',
+      marks: [],
+      tokens: [blank, word('א', 'Lev 18:11', [{ kind: 'verse', ref: 'Lev 18:11' }])],
+    });
+    assert.equal(html, '<span class="tei-space" aria-hidden="true"></span><span class="verse-run" data-verse="Lev 18:11">א</span>');
+  });
+
+  it('puts a setuma blank between verse runs with no plain spaces around it', () => {
+    const blank = { text: '', kind: 'space', marks: [], verse: null };
+    const html = lineHtml({
+      n: '19',
+      marks: [],
+      tokens: [
+        word('א', 'Gen 5:1'),
+        { text: '׃', kind: 'sof-pasuq', marks: [], verse: 'Gen 5:1' },
+        blank,
+        word('ב', 'Gen 5:3', [{ kind: 'verse', ref: 'Gen 5:3' }]),
+      ],
+    });
+    assert.equal(
+      html,
+      '<span class="verse-run" data-verse="Gen 5:1">א<span class="sof-pasuq">׃</span></span>' +
+        '<span class="tei-space" aria-hidden="true"></span>' +
+        '<span class="verse-run" data-verse="Gen 5:3">ב</span>',
+    );
+  });
+
   it('adds no space after a maqaf', () => {
     const html = lineHtml({ n: '1', marks: [], tokens: [word('את־', 'Gen 1:1'), word('כל', 'Gen 1:1')] });
     assert.match(html, /את־כל/);

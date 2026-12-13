@@ -287,6 +287,14 @@ const description = 'Read the Leningrad Codex as a book: turn its leaves in 3D, 
     text-decoration: line-through;
   }
 
+  /* Setuma blank (<space dim="horizontal">), as on the folio page. Fixed width: word-spacing justification must not stretch it. */
+  .codex-page .tei-space {
+    display: inline-block;
+    width: 3em;
+    height: 1em;
+    vertical-align: middle;
+  }
+
   .codex-page .erased-gap {
     display: inline-block;
     width: 2.5em;

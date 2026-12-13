@@ -200,6 +200,26 @@ it('parseFolioXml reads credits, skips the project entry, and drops emails', () 
   assert.ok(uxlc.resp.some((p) => p.href?.includes('tanach.us')));
 });
 
+describe('setuma spaces', () => {
+  const read = (folio) => parseFolioXml(readFileSync(join(editionDir, `${folio}.xml`), 'utf8'));
+  const line = (doc, col, n) => doc.columns.find((c) => c.n === col).lines.find((l) => l.n === n);
+
+  it('reads a space at the start of a line as a token with no verse (067B col. 1 line 3)', () => {
+    const tokens = line(read('067B'), '1', '3').tokens;
+    assert.deepEqual(tokens[0], { text: '', kind: 'space', marks: [], verse: null });
+    assert.equal(tokens[1].verse, 'Lev 18:11');
+    assert.deepEqual(tokens[1].marks, [{ kind: 'verse', ref: 'Lev 18:11' }]);
+  });
+
+  it('reads a space in the middle of a line, after the sof pasuq (003B col. 1 line 19)', () => {
+    const tokens = line(read('003B'), '1', '19').tokens;
+    const at = tokens.findIndex((t) => t.kind === 'space');
+    assert.ok(at > 0);
+    assert.equal(tokens[at - 1].kind, 'sof-pasuq');
+    assert.equal(tokens[at + 1].verse, 'Gen 5:3');
+  });
+});
+
 describe('damage spans', () => {
   const read = (folio) => parseFolioXml(readFileSync(join(editionDir, `${folio}.xml`), 'utf8'));
   const line = (doc, col, n) => doc.columns.find((c) => c.n === col).lines.find((l) => l.n === n);

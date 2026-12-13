@@ -33,8 +33,13 @@ export interface WordSegment {
 
 export interface Token {
   text: string;
-  /** `erasure` is a `<del rend="erasure">`: writing the scribe erased. It is not verse text. */
-  kind: 'w' | 'sof-pasuq' | 'paseq' | 'inverted-nun' | 'erasure';
+  /**
+   * `erasure` is a `<del rend="erasure">`: writing the scribe erased. It is not verse text.
+   * `space` is a `<space dim="horizontal">`: the blank the scribe leaves at a setuma break.
+   * It holds no text, takes no verse, and keeps its place in the line (at the start, or after
+   * the sof pasuq that ends the verse before it).
+   */
+  kind: 'w' | 'sof-pasuq' | 'paseq' | 'inverted-nun' | 'erasure' | 'space';
   marks: InlineMark[];
   /** Always null for an erasure. */
   verse: string | null;
@@ -223,7 +228,7 @@ interface EditionToken {
 // `del` is a token, not a container: the words in an erasure are not verse text.
 // `damageSpan` and `anchor` are not tokens either: they mark a span of legible
 // but damaged text (e.g. obscured by tape), and the words in it stay verse text.
-const TOKEN_TAGS = new Set(['cb', 'lb', 'milestone', 'metamark', 'w', 'pc', 'del', 'damageSpan', 'anchor']);
+const TOKEN_TAGS = new Set(['cb', 'lb', 'milestone', 'metamark', 'w', 'pc', 'del', 'space', 'damageSpan', 'anchor']);
 
 function collectTokens(nodes: OrderedNode[], out: EditionToken[], unclearReason?: string): void {
   for (const node of nodes) {
@@ -482,7 +487,7 @@ export function parseFolioXml(xml: string): FolioDoc {
         // for the next token.
         const mark: SectionMark = { kind: 'section', subtype: a['subtype'] ?? 'section' };
         // Not an erasure: it is not verse text, so the division belongs to the word before it.
-        const last = currentLine?.tokens.findLast((t) => t.kind !== 'erasure');
+        const last = currentLine?.tokens.findLast((t) => t.kind !== 'erasure' && t.kind !== 'space');
         if (last) last.marks.push(mark);
         else if (currentLine) currentLine.marks.push(mark);
         else pending.push(mark);
@@ -497,6 +502,14 @@ export function parseFolioXml(xml: string): FolioDoc {
         damageAgent = null;
         damageEnd = null;
       }
+    } else if (tok.tag === 'space') {
+      // A setuma blank takes no verse and no pending marks: the verse that
+      // follows the space starts at its first real word.
+      if (!currentLine) {
+        currentLine = { n: '', tokens: [], marks: [] };
+        started = true;
+      }
+      currentLine.tokens.push({ text: '', kind: 'space', marks: [], verse: null });
     } else if (tok.tag === 'del') {
       // An erasure takes no verse and no pending marks: a verse starts at its first real word.
       const { text, illegible, parts } = erasureContent(tok.children);
