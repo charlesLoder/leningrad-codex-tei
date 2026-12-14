@@ -47,8 +47,14 @@
       </sourceDesc>
     </fileDesc>
     <revisionDesc>
+      <change when="2026-12-12" who="#contrib-charles-w-loder">
+      Regenerated milestones and spaces from the UXLC 2.5 base text. Added book and chapter milestones, start and continuation types and links, and horizontal spaces at setuma breaks.
+      </change>
       <change when="2026-11-09" who="#contrib-charles-w-loder">
       Add photo credit to the titleStmt: photographs courtesy of Bruce Zuckerman, West Semitic Research, with the collaboration of the Ancient Biblical Manuscript Center.
+      </change>
+      <change when="2026-11-07" who="#contrib-charles-w-loder">
+      Encoded scribal erasures as del rend="erasure". Text that cannot be read is gap reason="illegible". Erasures over more than one line are joined with next/prev.
       </change>
       <change when="2026-11-04" who="#contrib-charles-w-loder">Added 23 verse zones (91 line segments) from Masoretica HTR page n159.
         <ptr type="zones" target="https://www.masoretica.org/htr/leningrad/n159.json"/>
@@ -243,11 +249,14 @@
         <ab>
         <cb xml:id="f080B-cb-1" n="1"/>
           <lb xml:id="f080B-lb-1-1" n="1"/>
-            <milestone unit="verse" n="Numbers-8-20" xml:id="f080B-v-Numbers-8-20"/>
+            <milestone unit="book" type="continuation" n="Numbers" sameAs="073B.xml#f073B-b-Numbers"/>
+            <milestone unit="chapter" type="continuation" n="8" edRef="#source-uxlc" sameAs="080A.xml#f080A-c-Numbers-8"/>
+            <milestone unit="parashah" type="continuation" subtype="setuma" sameAs="080A.xml#f080A-p-Numbers-8-5"/>
+            <milestone unit="verse" type="continuation" n="Numbers-8-20" xml:id="f080B-v-Numbers-8-20" prev="080A.xml#f080A-v-Numbers-8-20"/>
             <w xml:id="f080B-w-53647">בְּנֵ֥י</w>
             <w xml:id="f080B-w-53648">יִשְׂרָאֵֽל</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53648">׃</pc>
-            <milestone unit="verse" n="Numbers-8-21" xml:id="f080B-v-Numbers-8-21" facs="#f080B-zone-Numbers-8-21"/>
+            <milestone unit="verse" type="start" n="Numbers-8-21" xml:id="f080B-v-Numbers-8-21" facs="#f080B-zone-Numbers-8-21"/>
             <w xml:id="f080B-w-53649">וַיִּֽתְחַטְּא֣וּ</w>
             <w xml:id="f080B-w-53650">הַלְוִיִּ֗ם</w>
           <lb xml:id="f080B-lb-1-2" n="2"/>
@@ -266,7 +275,7 @@
             <w xml:id="f080B-w-53661">אַהֲרֹ֖ן</w>
             <w xml:id="f080B-w-53662">לְטַהֲרָֽם</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53662">׃</pc>
-            <milestone unit="verse" n="Numbers-8-22" xml:id="f080B-v-Numbers-8-22" facs="#f080B-zone-Numbers-8-22"/>
+            <milestone unit="verse" type="start" n="Numbers-8-22" xml:id="f080B-v-Numbers-8-22" facs="#f080B-zone-Numbers-8-22"/>
             <w xml:id="f080B-w-53663">וְאַחֲרֵי־</w>
           <lb xml:id="f080B-lb-1-5" n="5"/>
             <w xml:id="f080B-w-53664">כֵ֞ן</w>
@@ -296,9 +305,10 @@
             <w xml:id="f080B-w-53684">עָשׂ֥וּ</w>
             <w xml:id="f080B-w-53685">לָהֶֽם</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53685">׃</pc>
-            <milestone unit="section" subtype="samekh" xml:id="f080B-s-Numbers-8-22"/>
           <lb xml:id="f080B-lb-1-10" n="10"/>
-            <milestone unit="verse" n="Numbers-8-23" xml:id="f080B-v-Numbers-8-23" facs="#f080B-zone-Numbers-8-23"/>
+            <space xml:id="f080B-sp-1-10" corresp="080A.xml#f080A-p-Numbers-8-5" dim="horizontal"/>
+            <milestone unit="parashah" type="start" subtype="petuchah" xml:id="f080B-p-Numbers-8-23"/>
+            <milestone unit="verse" type="start" n="Numbers-8-23" xml:id="f080B-v-Numbers-8-23" facs="#f080B-zone-Numbers-8-23"/>
             <w xml:id="f080B-w-53686">וַיְדַבֵּ֥ר</w>
             <w xml:id="f080B-w-53687">יְהוָ֖ה</w>
             <w xml:id="f080B-w-53688">אֶל־</w>
@@ -306,7 +316,7 @@
           <lb xml:id="f080B-lb-1-11" n="11"/>
             <w xml:id="f080B-w-53690">לֵּאמֹֽר</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53690">׃</pc>
-            <milestone unit="verse" n="Numbers-8-24" xml:id="f080B-v-Numbers-8-24" facs="#f080B-zone-Numbers-8-24"/>
+            <milestone unit="verse" type="start" n="Numbers-8-24" xml:id="f080B-v-Numbers-8-24" facs="#f080B-zone-Numbers-8-24"/>
             <w xml:id="f080B-w-53691">זֹ֖את</w>
             <w xml:id="f080B-w-53692">אֲשֶׁ֣ר</w>
             <w xml:id="f080B-w-53693">לַלְוִיִּ֑ם</w>
@@ -325,7 +335,7 @@
             <w xml:id="f080B-w-53703">אֹ֥הֶל</w>
             <w xml:id="f080B-w-53704">מוֹעֵֽד</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53704">׃</pc>
-            <milestone unit="verse" n="Numbers-8-25" xml:id="f080B-v-Numbers-8-25" facs="#f080B-zone-Numbers-8-25"/>
+            <milestone unit="verse" type="start" n="Numbers-8-25" xml:id="f080B-v-Numbers-8-25" facs="#f080B-zone-Numbers-8-25"/>
             <w xml:id="f080B-w-53705">וּמִבֶּן֙</w>
           <lb xml:id="f080B-lb-1-15" n="15"/>
             <w xml:id="f080B-w-53706">חֲמִשִּׁ֣ים</w>
@@ -339,7 +349,7 @@
             <w xml:id="f080B-w-53713">עֽוֹד</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53713">׃</pc>
           <lb xml:id="f080B-lb-1-17" n="17"/>
-            <milestone unit="verse" n="Numbers-8-26" xml:id="f080B-v-Numbers-8-26" facs="#f080B-zone-Numbers-8-26"/>
+            <milestone unit="verse" type="start" n="Numbers-8-26" xml:id="f080B-v-Numbers-8-26" facs="#f080B-zone-Numbers-8-26"/>
             <w xml:id="f080B-w-53714">וְשֵׁרֵ֨ת</w>
             <w xml:id="f080B-w-53715">אֶת־</w>
             <w xml:id="f080B-w-53716">אֶחָ֜יו</w>
@@ -359,9 +369,10 @@
             <w xml:id="f080B-w-53727">בְּמִשְׁמְרֹתָֽם</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53727">׃</pc>
           <lb xml:id="f080B-lb-1-21" n="21"/>
-            <milestone unit="section" subtype="pe" xml:id="f080B-s-Numbers-8-26"/>
           <lb xml:id="f080B-lb-1-22" n="22"/>
-            <milestone unit="verse" n="Numbers-9-1" xml:id="f080B-v-Numbers-9-1" facs="#f080B-zone-Numbers-9-1"/>
+            <milestone unit="chapter" type="start" n="9" edRef="#source-uxlc" xml:id="f080B-c-Numbers-9"/>
+            <milestone unit="parashah" type="start" subtype="petuchah" xml:id="f080B-p-Numbers-9-1"/>
+            <milestone unit="verse" type="start" n="Numbers-9-1" xml:id="f080B-v-Numbers-9-1" facs="#f080B-zone-Numbers-9-1"/>
             <w xml:id="f080B-w-53728">וַיְדַבֵּ֣ר</w>
             <w xml:id="f080B-w-53729">יְהוָ֣ה</w>
             <w xml:id="f080B-w-53730">אֶל־</w>
@@ -371,7 +382,9 @@
             <w xml:id="f080B-w-53733">סִ֠ינַי</w>
             <w xml:id="f080B-w-53734">בַּשָּׁנָ֨ה</w>
             <w xml:id="f080B-w-53735">הַשֵּׁנִ֜ית</w>
+            <del xml:id="f080B-del-1-23" rend="erasure" next="#f080B-del-1-24"><gap reason="illegible"/></del>
           <lb xml:id="f080B-lb-1-24" n="24"/>
+            <del xml:id="f080B-del-1-24" rend="erasure" prev="#f080B-del-1-23"><gap reason="illegible"/></del>
             <w xml:id="f080B-w-53736">לְצֵאתָ֨ם</w>
             <w xml:id="f080B-w-53737">מֵאֶ֧רֶץ</w>
           <lb xml:id="f080B-lb-1-25" n="25"/>
@@ -381,7 +394,7 @@
           <lb xml:id="f080B-lb-1-26" n="26"/>
             <w xml:id="f080B-w-53741">לֵאמֹֽר</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53741">׃</pc>
-            <milestone unit="verse" n="Numbers-9-2" xml:id="f080B-v-Numbers-9-2" facs="#f080B-zone-Numbers-9-2"/>
+            <milestone unit="verse" type="start" n="Numbers-9-2" xml:id="f080B-v-Numbers-9-2" facs="#f080B-zone-Numbers-9-2"/>
             <w xml:id="f080B-w-53742">וְיַעֲשׂ֧וּ</w>
             <w xml:id="f080B-w-53743">בְנֵי־</w>
             <w xml:id="f080B-w-53744">יִשְׂרָאֵ֛ל</w>
@@ -390,7 +403,7 @@
             <w xml:id="f080B-w-53746">הַפָּ֖סַח</w>
             <w xml:id="f080B-w-53747">בְּמוֹעֲדֽוֹ</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53747">׃</pc>
-            <milestone unit="verse" n="Numbers-9-3" xml:id="f080B-v-Numbers-9-3" facs="#f080B-zone-Numbers-9-3"/>
+            <milestone unit="verse" type="start" n="Numbers-9-3" xml:id="f080B-v-Numbers-9-3" facs="#f080B-zone-Numbers-9-3"/>
             <w xml:id="f080B-w-53748">בְּאַרְבָּעָ֣ה</w>
         <cb xml:id="f080B-cb-2" n="2"/>
           <lb xml:id="f080B-lb-2-1" n="1"/>
@@ -413,7 +426,7 @@
             <w xml:id="f080B-w-53762">תַּעֲשׂ֥וּ</w>
             <w xml:id="f080B-w-53763">אֹתֽוֹ</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53763">׃</pc>
-            <milestone unit="verse" n="Numbers-9-4" xml:id="f080B-v-Numbers-9-4" facs="#f080B-zone-Numbers-9-4"/>
+            <milestone unit="verse" type="start" n="Numbers-9-4" xml:id="f080B-v-Numbers-9-4" facs="#f080B-zone-Numbers-9-4"/>
             <w xml:id="f080B-w-53764">וַיְדַבֵּ֥ר</w>
             <w xml:id="f080B-w-53765">מֹשֶׁ֛ה</w>
           <lb xml:id="f080B-lb-2-5" n="5"/>
@@ -424,7 +437,7 @@
             <w xml:id="f080B-w-53770">הַפָּֽסַח</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53770">׃</pc>
           <lb xml:id="f080B-lb-2-6" n="6"/>
-            <milestone unit="verse" n="Numbers-9-5" xml:id="f080B-v-Numbers-9-5" facs="#f080B-zone-Numbers-9-5"/>
+            <milestone unit="verse" type="start" n="Numbers-9-5" xml:id="f080B-v-Numbers-9-5" facs="#f080B-zone-Numbers-9-5"/>
             <w xml:id="f080B-w-53771">וַיַּעֲשׂ֣וּ</w>
             <w xml:id="f080B-w-53772">אֶת־</w>
             <w xml:id="f080B-w-53773">הַפֶּ֡סַח</w>
@@ -453,7 +466,7 @@
             <w xml:id="f080B-w-53792">יִשְׂרָאֵֽל</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53792">׃</pc>
           <lb xml:id="f080B-lb-2-11" n="11"/>
-            <milestone unit="verse" n="Numbers-9-6" xml:id="f080B-v-Numbers-9-6" facs="#f080B-zone-Numbers-9-6"/>
+            <milestone unit="verse" type="start" n="Numbers-9-6" xml:id="f080B-v-Numbers-9-6" facs="#f080B-zone-Numbers-9-6"/>
             <w xml:id="f080B-w-53793">וַיְהִ֣י</w>
             <w xml:id="f080B-w-53794">אֲנָשִׁ֗ים</w>
             <w xml:id="f080B-w-53795">אֲשֶׁ֨ר</w>
@@ -479,7 +492,7 @@
           <lb xml:id="f080B-lb-2-15" n="15"/>
             <w xml:id="f080B-w-53812">הַהֽוּא</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53812">׃</pc>
-            <milestone unit="verse" n="Numbers-9-7" xml:id="f080B-v-Numbers-9-7" facs="#f080B-zone-Numbers-9-7"/>
+            <milestone unit="verse" type="start" n="Numbers-9-7" xml:id="f080B-v-Numbers-9-7" facs="#f080B-zone-Numbers-9-7"/>
             <w xml:id="f080B-w-53813">וַ֠יֹּאמְרוּ</w>
             <w xml:id="f080B-w-53814">הָאֲנָשִׁ֤ים</w>
           <lb xml:id="f080B-lb-2-16" n="16"/>
@@ -505,7 +518,7 @@
             <w xml:id="f080B-w-53831">יִשְׂרָאֵֽל</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53831">׃</pc>
           <lb xml:id="f080B-lb-2-20" n="20"/>
-            <milestone unit="verse" n="Numbers-9-8" xml:id="f080B-v-Numbers-9-8" facs="#f080B-zone-Numbers-9-8"/>
+            <milestone unit="verse" type="start" n="Numbers-9-8" xml:id="f080B-v-Numbers-9-8" facs="#f080B-zone-Numbers-9-8"/>
             <w xml:id="f080B-w-53832">וַיֹּ֥אמֶר</w>
             <w xml:id="f080B-w-53833">אֲלֵהֶ֖ם</w>
             <w xml:id="f080B-w-53834">מֹשֶׁ֑ה</w>
@@ -518,9 +531,9 @@
             <w xml:id="f080B-w-53840">לָכֶֽם</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53840">׃</pc>
           <lb xml:id="f080B-lb-2-22" n="22"/>
-            <milestone unit="section" subtype="pe" xml:id="f080B-s-Numbers-9-8"/>
           <lb xml:id="f080B-lb-2-23" n="23"/>
-            <milestone unit="verse" n="Numbers-9-9" xml:id="f080B-v-Numbers-9-9" facs="#f080B-zone-Numbers-9-9"/>
+            <milestone unit="parashah" type="start" subtype="petuchah" xml:id="f080B-p-Numbers-9-9"/>
+            <milestone unit="verse" type="start" n="Numbers-9-9" xml:id="f080B-v-Numbers-9-9" facs="#f080B-zone-Numbers-9-9"/>
             <w xml:id="f080B-w-53841">וַיְדַבֵּ֥ר</w>
             <w xml:id="f080B-w-53842">יְהוָ֖ה</w>
             <w xml:id="f080B-w-53843">אֶל־</w>
@@ -528,7 +541,7 @@
             <w xml:id="f080B-w-53845">לֵּאמֹֽר</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53845">׃</pc>
           <lb xml:id="f080B-lb-2-24" n="24"/>
-            <milestone unit="verse" n="Numbers-9-10" xml:id="f080B-v-Numbers-9-10" facs="#f080B-zone-Numbers-9-10"/>
+            <milestone unit="verse" type="start" n="Numbers-9-10" xml:id="f080B-v-Numbers-9-10" facs="#f080B-zone-Numbers-9-10"/>
             <w xml:id="f080B-w-53846">דַּבֵּ֛ר</w>
             <w xml:id="f080B-w-53847">אֶל־</w>
             <w xml:id="f080B-w-53848">בְּנֵ֥י</w>
@@ -556,7 +569,7 @@
           <lb xml:id="f080B-lb-3-1" n="1"/>
             <w xml:id="f080B-w-53865">לַיהוָֽה</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53865">׃</pc>
-            <milestone unit="verse" n="Numbers-9-11" xml:id="f080B-v-Numbers-9-11" facs="#f080B-zone-Numbers-9-11"/>
+            <milestone unit="verse" type="start" n="Numbers-9-11" xml:id="f080B-v-Numbers-9-11" facs="#f080B-zone-Numbers-9-11"/>
             <w xml:id="f080B-w-53866">בַּחֹ֨דֶשׁ</w>
             <w xml:id="f080B-w-53867">הַשֵּׁנִ֜י</w>
             <w xml:id="f080B-w-53868">בְּאַרְבָּעָ֨ה</w>
@@ -574,7 +587,7 @@
           <lb xml:id="f080B-lb-3-4" n="4"/>
             <w xml:id="f080B-w-53878">יֹאכְלֻֽהוּ</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53878">׃</pc>
-            <milestone unit="verse" n="Numbers-9-12" xml:id="f080B-v-Numbers-9-12" facs="#f080B-zone-Numbers-9-12"/>
+            <milestone unit="verse" type="start" n="Numbers-9-12" xml:id="f080B-v-Numbers-9-12" facs="#f080B-zone-Numbers-9-12"/>
             <w xml:id="f080B-w-53879">לֹֽא־</w>
             <w xml:id="f080B-w-53880">יַשְׁאִ֤ירוּ</w>
             <w xml:id="f080B-w-53881">מִמֶּ֙נּוּ֙</w>
@@ -593,7 +606,7 @@
           <lb xml:id="f080B-lb-3-7" n="7"/>
             <w xml:id="f080B-w-53892">אֹתֽוֹ</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53892">׃</pc>
-            <milestone unit="verse" n="Numbers-9-13" xml:id="f080B-v-Numbers-9-13" facs="#f080B-zone-Numbers-9-13"/>
+            <milestone unit="verse" type="start" n="Numbers-9-13" xml:id="f080B-v-Numbers-9-13" facs="#f080B-zone-Numbers-9-13"/>
             <w xml:id="f080B-w-53893">וְהָאִישׁ֩</w>
             <w xml:id="f080B-w-53894">אֲשֶׁר־</w>
             <w xml:id="f080B-w-53895">ה֨וּא</w>
@@ -626,7 +639,7 @@
           <lb xml:id="f080B-lb-3-13" n="13"/>
             <w xml:id="f080B-w-53916">הַהֽוּא</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53916">׃</pc>
-            <milestone unit="verse" n="Numbers-9-14" xml:id="f080B-v-Numbers-9-14" facs="#f080B-zone-Numbers-9-14"/>
+            <milestone unit="verse" type="start" n="Numbers-9-14" xml:id="f080B-v-Numbers-9-14" facs="#f080B-zone-Numbers-9-14"/>
             <w xml:id="f080B-w-53917">וְכִֽי־</w>
             <w xml:id="f080B-w-53918">יָג֨וּר</w>
             <w xml:id="f080B-w-53919">אִתְּכֶ֜ם</w>
@@ -651,9 +664,9 @@
             <w xml:id="f080B-w-53934">וּלְאֶזְרַ֥ח</w>
             <w xml:id="f080B-w-53935">הָאָֽרֶץ</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53935">׃</pc>
-            <milestone unit="section" subtype="pe" xml:id="f080B-s-Numbers-9-14"/>
           <lb xml:id="f080B-lb-3-18" n="18"/>
-            <milestone unit="verse" n="Numbers-9-15" xml:id="f080B-v-Numbers-9-15" facs="#f080B-zone-Numbers-9-15"/>
+            <milestone unit="parashah" type="start" subtype="petuchah" xml:id="f080B-p-Numbers-9-15"/>
+            <milestone unit="verse" type="start" n="Numbers-9-15" xml:id="f080B-v-Numbers-9-15" facs="#f080B-zone-Numbers-9-15"/>
             <w xml:id="f080B-w-53936">וּבְיוֹם֙</w>
             <w xml:id="f080B-w-53937">הָקִ֣ים</w>
             <w xml:id="f080B-w-53938">אֶת־</w>
@@ -677,7 +690,7 @@
           <lb xml:id="f080B-lb-3-22" n="22"/>
             <w xml:id="f080B-w-53953">בֹּֽקֶר</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53953">׃</pc>
-            <milestone unit="verse" n="Numbers-9-16" xml:id="f080B-v-Numbers-9-16" facs="#f080B-zone-Numbers-9-16"/>
+            <milestone unit="verse" type="start" n="Numbers-9-16" xml:id="f080B-v-Numbers-9-16" facs="#f080B-zone-Numbers-9-16"/>
             <w xml:id="f080B-w-53954">כֵּ֚ן</w>
             <w xml:id="f080B-w-53955">יִהְיֶ֣ה</w>
             <w xml:id="f080B-w-53956">תָמִ֔יד</w>
@@ -689,7 +702,7 @@
             <w xml:id="f080B-w-53961">לָֽיְלָה</w>
             <pc type="sof-pasuq" xml:id="f080B-pc-53961">׃</pc>
           <lb xml:id="f080B-lb-3-24" n="24"/>
-            <milestone unit="verse" n="Numbers-9-17" xml:id="f080B-v-Numbers-9-17" facs="#f080B-zone-Numbers-9-17"/>
+            <milestone unit="verse" type="start" n="Numbers-9-17" xml:id="f080B-v-Numbers-9-17" facs="#f080B-zone-Numbers-9-17"/>
             <w xml:id="f080B-w-53962">וּלְפִ֞י</w>
             <w xml:id="f080B-w-53963">הֵעָלֹ֤ת</w>
             <w xml:id="f080B-w-53964">הֶֽעָנָן֙</w>
