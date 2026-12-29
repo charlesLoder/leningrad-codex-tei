@@ -29,7 +29,7 @@
              persName/@ref carries a mailto: address; revisionDesc/change
              records the contributor via @who plus the contributor date) -->
         <moduleRef key="header" include="teiHeader fileDesc titleStmt title respStmt resp publicationStmt authority availability licence sourceDesc encodingDesc appInfo application revisionDesc change"/>
-        <moduleRef key="msdescription" include="msDesc msIdentifier settlement repository idno"/>
+        <moduleRef key="msdescription" include="msDesc msIdentifier settlement repository idno additional surrogates"/>
         <moduleRef key="namesdates" include="persName"/>
         <moduleRef key="iso-fs" include="fs f string"/>
 
@@ -37,7 +37,7 @@
         <moduleRef key="textstructure" include="TEI text body div"/>
 
         <!-- Module 4: Core Elements (Milestones & Prose) -->
-        <moduleRef key="core" include="p title pb cb lb milestone ptr name label graphic desc del gap unclear"/>
+        <moduleRef key="core" include="p title pb cb lb milestone ptr name label graphic desc del gap unclear bibl publisher ref"/>
 
         <!-- Module 4a: Facsimile (one surface per folio side; scripts/zones.py adds
              the Archive.org graphic and one zone per verse, holding one child
