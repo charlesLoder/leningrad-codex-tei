@@ -64,3 +64,46 @@ test('buildManifest credits Masoretica and the photographers in a requiredStatem
     /Bruce and Kenneth Zuckerman, West Semitic Research, with the collaboration of the Ancient Biblical Manuscript Center/,
   );
 });
+
+test('buildManifest credits USC Libraries as the Presentation 3 provider', () => {
+  const teiWithSurrogate = tei001B.replace(
+    '<facsimile>',
+    `<teiHeader>
+    <fileDesc>
+      <sourceDesc>
+        <msDesc>
+          <additional>
+            <surrogates>
+              <bibl xml:id="usc-digital-surrogate">
+                <title>Folio 1b Genesis 1:1-1:26a</title>
+                <publisher>University of Southern California Libraries</publisher>
+                <ref type="canonical" target="https://doi.org/10.25549/inscriptifact-oUC110236026">USC Digital Library Item Record</ref>
+              </bibl>
+            </surrogates>
+          </additional>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <facsimile>`,
+  );
+  const { manifest } = buildManifest('001B', teiWithSurrogate);
+  assert.deepEqual(manifest.provider, [
+    {
+      id: 'https://libraries.usc.edu/',
+      type: 'Agent',
+      label: { en: ['USC Libraries'] },
+      homepage: [
+        {
+          id: 'https://doi.org/10.25549/inscriptifact-oUC110236026',
+          type: 'Text',
+          label: { en: ['USC Digital Library'] },
+          format: 'text/html',
+        },
+      ],
+    },
+  ]);
+
+  const { manifest: fallbackManifest } = buildManifest('001B', tei001B);
+  assert.equal(fallbackManifest.provider[0].homepage[0].id, 'https://digitallibrary.usc.edu/');
+});

@@ -42,6 +42,31 @@ export const REQUIRED_STATEMENT = {
   },
 };
 
+const USC_DIGITAL_LIBRARY_URL = 'https://digitallibrary.usc.edu/';
+
+export function providerFor(teiRoot) {
+  const bibls = toArray(teiRoot?.teiHeader?.fileDesc?.sourceDesc?.msDesc?.additional?.surrogates?.bibl);
+  const surrogate = bibls.find((b) => (b?.id ?? b?.['xml:id']) === 'usc-digital-surrogate');
+  const refs = toArray(surrogate?.ref);
+  const canonicalRef = refs.find((r) => r?.type === 'canonical') ?? refs[0];
+  const homepageId = canonicalRef?.target ? String(canonicalRef.target) : USC_DIGITAL_LIBRARY_URL;
+  return [
+    {
+      id: 'https://libraries.usc.edu/',
+      type: 'Agent',
+      label: { en: ['USC Libraries'] },
+      homepage: [
+        {
+          id: homepageId,
+          type: 'Text',
+          label: { en: ['USC Digital Library'] },
+          format: 'text/html',
+        },
+      ],
+    },
+  ];
+}
+
 const toArray =(v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
 // `Kings_1-21-10` -> `1 Kings 21:10`
@@ -171,6 +196,7 @@ export function buildManifest(folio, tei) {
   // and the photographs are by Bruce and Kenneth Zuckerman / West Semitic
   // Research with the collaboration of the Ancient Biblical Manuscript Center.
   manifest.requiredStatement = REQUIRED_STATEMENT;
+  manifest.provider = providerFor(teiRoot);
   // The vault mangles complex targets (it collapses target lists and
   // drops SVG selectors), so restore the per-verse targets verbatim.
   for (const canvas of manifest.items ?? []) {
