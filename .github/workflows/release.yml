@@ -22,7 +22,7 @@ jobs:
             echo "Tag ${TAG} does not match pyproject.toml version ${FILE_VERSION} (expected ${EXPECTED})"
             exit 1
           fi
-      - run: zip -r leningrad-codex.zip edition/
+      - run: zip -r leningrad-codex.zip edition/ leningrad-odd.xml README.md GLOSSARY.md
       - uses: softprops/action-gh-release@v3
         with:
           files: leningrad-codex.zip
