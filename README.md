@@ -59,9 +59,16 @@ Additional measures are taken to make this project accessible to scholars who ma
 
 The entire edition is available in the [/edition](./edition/) directory.
 
-Every release also ships a zip of the complete edition:
+The XML files can be downloaded via the latest release here:
 
 <https://github.com/charlesLoder/leningrad-codex-tei/releases/latest/download/leningrad-codex.zip>
+
+which contains:
+
+- `/edition`: the contents of the [/edition](./edition/) directory — the individual folio files and an index.
+- `leningrad-odd.xml`: the TEI ODD schema customization for the edition.
+- `GLOSSARY.md`: definitions of terms used in the edition.
+- `README.md`: this file.
 
 The code for the viewer is stored in `/site`.
 
